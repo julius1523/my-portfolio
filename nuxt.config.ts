@@ -31,6 +31,12 @@ export default defineNuxtConfig({
     public: { apiBase: 'http://localhost:8000/api/public', web3formsKey: '' }
   },
   compatibilityDate: '2026-06-30',
+  nitro: {
+    prerender: {
+      crawlLinks: false,
+      routes: ['/']
+    }
+  },
   eslint: {
     config: {
       stylistic: {
