@@ -19,8 +19,8 @@ export function useSectionNav() {
     locked.value = true
     setHash(id)
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    const reduce = useReducedMotion()
+    el.scrollIntoView({ behavior: reduce.value ? 'auto' : 'smooth', block: 'start' })
 
     const unlock = () => {
       locked.value = false

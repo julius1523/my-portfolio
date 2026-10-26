@@ -28,10 +28,7 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
-    public: { apiBase: 'http://localhost:8000/api/public' }
-  },
-  routeRules: {
-    '/': { prerender: true }
+    public: { apiBase: 'http://localhost:8000/api/public', web3formsKey: '' }
   },
   compatibilityDate: '2026-06-30',
   eslint: {

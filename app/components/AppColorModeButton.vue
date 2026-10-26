@@ -1,10 +1,11 @@
 <script setup lang="ts">
 const colorMode = useColorMode()
+const reduce = useReducedMotion()
 
 function toggle(event: MouseEvent) {
   const next = colorMode.value === 'dark' ? 'light' : 'dark'
 
-  if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!document.startViewTransition || reduce.value) {
     colorMode.preference = next
     return
   }

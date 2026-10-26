@@ -1,5 +1,10 @@
 <script setup lang="ts">
+import { portfolio } from '~/data/portfolio'
+
+const { contact } = portfolio
 const root = ref<HTMLElement>()
+const { schema, state, loading, isValid, submit } = useContactForm()
+
 useScrollReveal(root)
 </script>
 
@@ -8,12 +13,121 @@ useScrollReveal(root)
     id="contact"
     ref="root"
   >
-    <UContainer>
-      <UPageHeader
-        title="Contact"
-        :description="`Have a project in mind or a role you think I\'d be a good fit for? I\'d love to hear from you. Send me a message, and let\'s talk about how we can work together.`"
-        data-reveal
-      />
+    <UContainer class="pb-10 lg:pb-20">
+      <div class="flex flex-col gap-10 sm:gap-18">
+        <UPageHeader
+          :title="contact.title"
+          :description="contact.description"
+          data-reveal
+          :ui="{
+            description: 'whitespace-pre-line text-base sm:text-lg'
+          }"
+        />
+
+        <div class="grid gap-8 lg:grid-cols-2 lg:gap-16">
+          <div
+            class="flex flex-col items-start gap-3"
+            data-reveal
+          >
+            <UButton
+              :label="contact.email.email"
+              :icon="contact.email.icon"
+              :to="`mailto:${contact.email.email}`"
+              aria-label="Send me an email"
+              color="neutral"
+              variant="link"
+              size="xl"
+              class="hover:text-primary px-0"
+            />
+
+            <div class="flex flex-wrap gap-x-6 gap-y-2 lg:flex-col lg:gap-x-0 lg:gap-y-3">
+              <UButton
+                v-for="social in contact.socials"
+                :key="social.label"
+                :label="social.label"
+                :icon="social.icon"
+                :to="social.link"
+                :aria-label="social.label"
+                target="_blank"
+                color="neutral"
+                variant="link"
+                size="xl"
+                class="hover:text-primary px-0"
+              />
+            </div>
+          </div>
+
+          <UCard
+            class="w-full rounded-3xl p-2 sm:p-2"
+            data-reveal
+          >
+            <UForm
+              :schema="schema"
+              :state="state"
+              class="space-y-5"
+              @submit="submit"
+            >
+              <UFormField
+                label="Name"
+                name="name"
+                required
+              >
+                <UInput
+                  v-model="state.name"
+                  type="text"
+                  placeholder="Enter your name"
+                  autocomplete="name"
+                  size="xl"
+                  class="w-full"
+                />
+              </UFormField>
+
+              <UFormField
+                label="Email"
+                name="email"
+                required
+              >
+                <UInput
+                  v-model="state.email"
+                  type="email"
+                  placeholder="Enter your email"
+                  autocomplete="email"
+                  size="xl"
+                  class="w-full"
+                />
+              </UFormField>
+
+              <UFormField
+                label="Message"
+                name="message"
+                required
+              >
+                <UTextarea
+                  v-model="state.message"
+                  type="text"
+                  :rows="6"
+                  placeholder="Enter your message"
+                  size="xl"
+                  class="w-full"
+                />
+              </UFormField>
+
+              <UButton
+                type="submit"
+                label="Send Email"
+                icon="i-lucide-send"
+                :loading="loading"
+                :disabled="!isValid"
+                size="xl"
+                class="w-full lg:w-auto justify-center rounded-full py-3"
+                :ui="{
+                  leadingIcon: 'size-5'
+                }"
+              />
+            </UForm>
+          </UCard>
+        </div>
+      </div>
     </UContainer>
   </section>
 </template>

@@ -1,21 +1,12 @@
 <script setup lang="ts">
-const visible = ref(false)
-const THRESHOLD = 400
-
-function onScroll() {
-  visible.value = window.scrollY > THRESHOLD
-}
-function scrollToTop() {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
-}
-
-onMounted(() => {
-  onScroll()
-  window.addEventListener('scroll', onScroll, { passive: true })
+const reduce = useReducedMotion()
+const { y } = useWindowScroll({
+  behavior: () => (reduce.value ? 'auto' : 'smooth')
 })
-onBeforeUnmount(() => {
-  window.removeEventListener('scroll', onScroll)
+const visible = ref(false)
+
+watch(y, (now, prev) => {
+  if (Math.abs(now - prev) > 5) visible.value = now < prev && now > 400
 })
 </script>
 
@@ -27,13 +18,16 @@ onBeforeUnmount(() => {
     <Transition name="scroll-top">
       <UButton
         v-show="visible"
-        class="cursor-pointer fixed bottom-5 right-5 z-50 rounded-full shadow-xl sm:bottom-4 sm:right-4"
+        class="cursor-pointer fixed bottom-5 right-5 z-50 rounded-full sm:bottom-4 sm:right-4
+               bg-default/60 backdrop-blur-md backdrop-saturate-150
+               text-default ring ring-default shadow-lg
+               hover:bg-elevated/70 active:bg-elevated/80"
         icon="i-lucide-arrow-up"
-        color="primary"
-        variant="solid"
+        variant="ghost"
+        color="neutral"
         size="lg"
         aria-label="Scroll to top"
-        @click="scrollToTop"
+        @click="y = 0"
       />
     </Transition>
   </UTooltip>

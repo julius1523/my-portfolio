@@ -13,6 +13,11 @@ export default defineAppConfig({
       slots: {
         base: 'cursor-pointer'
       }
+    },
+    formField: {
+      slots: {
+        error: 'animate-form-error'
+      }
     }
   }
 })

@@ -1,0 +1,264 @@
+import type { ButtonProps, TimelineItem } from '@nuxt/ui'
+
+export interface Project {
+  category: 'Web Development' | 'UI/UX Design' | 'Technical Documentation' | 'Multimedia Production'
+  title: string
+  description: string
+  image: string
+  to: string
+  stack: string[]
+}
+
+export interface TechStack {
+  category: 'core' | 'tools' | 'cloud' | 'learning'
+  name: string
+  icon: string
+}
+
+export const portfolio = {
+  home: {
+    title: `Hi, I am Julius,\nWeb Developer`,
+    description: `I enjoy turning complex ideas into something that feel simple and easy to use.\nBased in Cavite, Philippines, I build with curiosity, creativity, and care.`,
+    avatar: { src: '/images/Julius.webp', alt: 'Julius Dolana' },
+    links: [
+      {
+        label: 'Hire Me',
+        to: 'https://www.facebook.com/JuliusDolana',
+        trailingIcon: 'i-lucide-arrow-up-right',
+        ui: { trailingIcon: 'size-5' },
+        class: 'w-full sm:w-44 justify-center rounded-full py-3 bg-gradient-to-r from-primary-500 to-primary-700 text-white dark:from-primary-400 dark:to-primary-600 hover:brightness-110 hover:shadow-lg transition duration-300'
+      },
+      {
+        label: 'Download Resume',
+        to: '/files/Julius_Dolana_Resume.pdf',
+        download: 'Julius_Dolana_Resume.pdf',
+        external: true,
+        color: 'primary',
+        variant: 'outline',
+        class: 'w-full sm:w-44 justify-center rounded-full py-3 border-1'
+      }
+    ] satisfies ButtonProps[]
+  },
+
+  about: {
+    title: 'About Me',
+    description: `I'm a frontend-focused web developer with over two years of experience building applications with Vue.js and Laravel.\nMy work includes government service platforms that help citizens request documents, pay property taxes, and share feedback online.\nI draw inspiration from established layouts and UI patterns, adapting them into my own designs.`,
+    sections: {
+      experience: '01 — Relevant Experience',
+      techStack: '02 — Tech Stack & Tools',
+      education: '03 — Education',
+      randomFacts: '04 — Random Facts'
+    },
+    experience: [
+      {
+        date: 'Feb 2025 - Feb 2026',
+        title: 'Programmer\n(Hyperion Core OPC)',
+        description: 'Developed and maintained web applications, improved interfaces, and refined development workflows.',
+        icon: 'i-lucide-code'
+      },
+      {
+        date: 'Dec 2024 - Feb 2025',
+        title: 'Junior Programmer\n(Uplink Integrated Solutions Inc.)',
+        description: 'Launched and maintained web applications with a focus on usability and responsive design.',
+        icon: 'i-lucide-code'
+      },
+      {
+        date: 'Jun 2023 - Dec 2024',
+        title: 'System Support\n(Uplink Integrated Solutions Inc.)',
+        description: 'Supported users and resolved system issues while developing applications to simplify daily operations.',
+        icon: 'i-lucide-headset'
+      },
+      {
+        date: 'Mar 2022 - Jun 2022',
+        title: 'Intern\n(Herbie\'s Catering & Events)',
+        description: 'Redesigned the company\'s WordPress website independently to improve its layout and product presentation.',
+        icon: 'i-lucide-sprout'
+      }
+    ] satisfies TimelineItem[],
+    techTabs: [
+      { label: 'Core', value: 'core' },
+      { label: 'Libraries & Tools', value: 'tools' },
+      { label: 'Cloud', value: 'cloud' },
+      { label: 'Learning', value: 'learning' }
+    ],
+    techStacks: [
+      { category: 'core', name: 'HTML5', icon: 'i-devicon-html5' },
+      { category: 'core', name: 'CSS3', icon: 'i-devicon-css3' },
+      { category: 'core', name: 'JavaScript', icon: 'i-logos-javascript' },
+      { category: 'core', name: 'Vue.js', icon: 'i-logos-vue' },
+      { category: 'core', name: 'Vuetify', icon: 'i-logos-vuetifyjs' },
+      { category: 'core', name: 'PHP', icon: 'i-logos-php' },
+      { category: 'core', name: 'Laravel', icon: 'i-logos-laravel' },
+      { category: 'core', name: 'CodeIgniter', icon: 'i-logos-codeigniter-icon' },
+      { category: 'core', name: 'MySQL', icon: 'i-logos-mysql-icon' },
+      { category: 'tools', name: 'Bootstrap', icon: 'i-logos-bootstrap' },
+      { category: 'tools', name: 'jQuery', icon: 'i-devicon-jquery' },
+      { category: 'tools', name: 'Axios', icon: 'i-logos-axios' },
+      { category: 'tools', name: 'Pinia', icon: 'i-logos-pinia' },
+      { category: 'tools', name: 'Vite', icon: 'i-logos-vitejs' },
+      { category: 'tools', name: 'PostgreSQL', icon: 'i-logos-postgresql' },
+      { category: 'tools', name: 'GitHub', icon: 'i-simple-icons-github' },
+      { category: 'tools', name: 'VS Code', icon: 'i-logos-visual-studio-code' },
+      { category: 'tools', name: 'cPanel', icon: 'i-logos-cpanel' },
+      { category: 'tools', name: 'Canva', icon: 'i-bxl-canva' },
+      { category: 'tools', name: 'Photoshop', icon: 'i-logos-adobe-photoshop' },
+      { category: 'tools', name: 'CapCut', icon: 'i-hugeicons-capcut' },
+      { category: 'tools', name: 'ChatGPT', icon: 'i-hugeicons-chat-gpt' },
+      { category: 'tools', name: 'Claude', icon: 'i-logos-claude-icon' },
+      { category: 'cloud', name: 'Render', icon: 'i-simple-icons-render' },
+      { category: 'cloud', name: 'Neon', icon: 'i-logos-neon-icon' },
+      { category: 'cloud', name: 'Cloudflare R2', icon: 'i-logos-cloudflare-icon' },
+      { category: 'learning', name: 'Nuxt', icon: 'i-logos-nuxt-icon' },
+      { category: 'learning', name: 'Tailwind CSS', icon: 'i-logos-tailwindcss-icon' },
+      { category: 'learning', name: 'UnoCSS', icon: 'i-logos-unocss' },
+      { category: 'learning', name: 'TypeScript', icon: 'i-logos-typescript-icon' },
+      { category: 'learning', name: 'Figma', icon: 'i-logos-figma' }
+    ] satisfies TechStack[],
+    education: [
+      {
+        title: 'Bachelor of Science in Information Technology',
+        institution: 'Cavite State University - Carmona Campus',
+        description: 'Graduated with GWA of 1.58 (1.0 highest; 5.0 lowest)'
+      },
+      {
+        title: 'General Academics Strand',
+        institution: 'Angelo L. Loyola Senior High School',
+        description: 'Graduated with Honors and recipient of "Makabansa" Award'
+      }
+    ],
+    randomFacts: [
+      { icon: 'i-lucide-gamepad-2', description: 'I had 14,256 MMR\nin DotA 2' },
+      { icon: 'i-lucide-sparkles', description: 'I am a\nperfectionist' },
+      { icon: 'i-lucide-paw-print', description: 'I love cats\nand dogs' },
+      { icon: 'i-lucide-eighth-notes', description: 'I love listening\nto pop music' },
+      { icon: 'i-lucide-utensils', description: 'I am a\npicky eater' }
+    ]
+  },
+
+  projects: {
+    title: 'Projects',
+    description: `My work includes web applications, user manuals, and an audiovisual presentation.\nAcross these projects, I focus on clear content, consistent design, and thoughtful presentation.`,
+    itemsPerPage: 6,
+    items: [
+      {
+        category: 'Web Development',
+        title: 'Real Property Tax Online Payment Services',
+        description: 'Citizens request their statement of account and pay online.',
+        image: '/images/RPTOPS.webp',
+        to: 'https://rptops.egovcarmona.ph/index',
+        stack: ['Laravel', 'Vue', 'Vuetify', 'MySQL']
+      },
+      {
+        category: 'Web Development',
+        title: 'Feedback Mechanism',
+        description: 'Citizens submit their feedback for a service availed with admin panel.',
+        image: '/images/Feedback.webp',
+        to: 'https://feedback.egovcarmona.ph/index',
+        stack: ['Laravel', 'Vue', 'Vuetify', 'MySQL']
+      },
+      {
+        category: 'Web Development',
+        title: 'Citizen\'s Charter',
+        description: 'Citizens submit their feedback for a service availed with admin panel.',
+        image: '/images/Charter.webp',
+        to: 'https://citizencharter.egovcarmona.ph/',
+        stack: ['Laravel', 'Vue', 'Vuetify', 'MySQL']
+      },
+      {
+        category: 'Web Development',
+        title: 'Muntinlupa Public Wi-Fi Captive Portal',
+        description: 'Citizens log in to the captive portal to access public Wi-Fi services.',
+        image: '/images/Wi-Fi.webp',
+        to: '/files/OCR.pdf',
+        stack: ['Laravel', 'Bootstrap']
+      },
+      {
+        category: 'UI/UX Design',
+        title: 'Optical Character Recognition Mobile App Prototype',
+        description: 'Users capture or upload images to extract text using this app.',
+        image: '/images/OCR.webp',
+        to: 'https://www.figma.com/proto/nlt80mynZCxv0901T9eW8D/OCR--Revamped-?node-id=6-57&t=GiNRoszD1nomrrA9-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
+        stack: ['Figma']
+      },
+      {
+        category: 'Technical Documentation',
+        title: 'RPTOPS User\'s Manual',
+        description: 'Guides users through requesting, viewing, and paying their real property tax statements of account.',
+        image: '/images/RPTOPS_Users_Manual.webp',
+        to: '/files/RPTOPS_Users_Manual.pdf',
+        stack: ['Photoshop']
+      },
+      {
+        category: 'Technical Documentation',
+        title: 'Feedback Mechanism User\'s Manual',
+        description: 'Guides users in submitting feedback and admins in managing feedback, departments, and employees.',
+        image: '/images/Feedback_Users_Manual.webp',
+        to: '/files/Feedback_Users_Manual.pdf',
+        stack: ['Photoshop']
+      },
+      {
+        category: 'Technical Documentation',
+        title: 'Citizen\'s Charter User\'s Manual',
+        description: 'Guides users in browsing government services and admins in managing service information.',
+        image: '/images/Charter_Users_Manual.webp',
+        to: '/files/Charter_Users_Manual.pdf',
+        stack: ['Photoshop']
+      },
+      {
+        category: 'Technical Documentation',
+        title: 'EBOSS Online User\'s Manual',
+        description: 'Guides users through applying for, renewing, and managing business permits online.',
+        image: '/images/EBOSS_Online_Users_Manual.webp',
+        to: '/files/EBOSS_Online_Users_Manual.pdf',
+        stack: ['Photoshop']
+      },
+      {
+        category: 'Technical Documentation',
+        title: 'EBOSS Tri-Fold',
+        description: 'Provides a quick guide to business permit applications, renewals, and requirements.',
+        image: '/images/EBOSS_Trifold.webp',
+        to: '/files/EBOSS_Trifold.pdf',
+        stack: ['Photoshop']
+      },
+      {
+        category: 'Technical Documentation',
+        title: 'RPT Collection User\'s Manual',
+        description: 'Guides administrators through managing real property tax collections and payment records.',
+        image: '/images/RPT_Collection_Users_Manual.webp',
+        to: '/files/RPT_Collection_Users_Manual.pdf',
+        stack: ['Canva', 'Photoshop']
+      },
+      {
+        category: 'Multimedia Production',
+        title: 'Audio Visual Presentation',
+        description: 'Showcases the features and capabilities of the City of Carmona\'s Emergency Response System.',
+        image: '/images/AVP.webp',
+        to: 'https://drive.google.com/file/d/14Fxqkbm4wNeh94Ni4ht0SKaF0VehTdsi/view',
+        stack: ['CapCut']
+      }
+    ] satisfies Project[]
+  },
+
+  contact: {
+    title: 'Contact',
+    description: `Have a project in mind or a role you think I'd be a good fit for? I'd love to hear from you.\nSend me a message, and let's talk about how we can work together.`,
+    email: { icon: 'i-boxicons-envelope-filled', email: 'juliusdolana@icloud.com' },
+    socials: [
+      {
+        label: 'LinkedIn',
+        icon: 'i-bxl-linkedin-square',
+        link: 'https://www.linkedin.com/in/juliusdolana13/'
+      },
+      {
+        label: 'Facebook',
+        icon: 'i-bxl-facebook-circle',
+        link: 'https://www.facebook.com/JuliusDolana/'
+      },
+      {
+        label: 'Instagram',
+        icon: 'i-bxl-instagram-alt',
+        link: 'https://www.instagram.com/juliussss1998/'
+      }
+    ]
+  }
+}

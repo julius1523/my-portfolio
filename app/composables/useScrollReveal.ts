@@ -6,6 +6,7 @@ export function useScrollReveal(root: Ref<HTMLElement | undefined>, selector = '
   let queue: HTMLElement[] = []
   let timer: number | undefined
   const seen = new WeakSet<Element>()
+  const reduce = useReducedMotion()
 
   function flush() {
     timer = undefined
@@ -32,7 +33,7 @@ export function useScrollReveal(root: Ref<HTMLElement | undefined>, selector = '
   }
 
   onMounted(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (reduce.value) return
 
     observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
