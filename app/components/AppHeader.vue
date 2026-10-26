@@ -26,11 +26,11 @@ function select(id: string) {
   >
     <template #left>
       <UIcon
-        name="i-simple-icons-nuxt"
+        name="i-custom-app-logo"
         class="size-8 text-primary"
         role="button"
         tabindex="0"
-        aria-label="Back to top"
+        aria-label="App Logo"
         @click="select('home')"
         @keydown.enter="select('home')"
       />

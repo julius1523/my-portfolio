@@ -64,10 +64,10 @@ watch(techCategory, () => nextTick(reveal))
                     v-for="item in about.techTabs"
                     :key="item.value"
                     :label="item.label"
-                    :size="$display.lg ? 'sm' : 'md'"
+                    :size="$display.lg ? 'md' : 'lg'"
                     class="rounded-full"
                     :color="techCategory === item.value ? 'primary' : 'secondary'"
-                    :variant="techCategory === item.value ? 'solid' : 'outline'"
+                    :variant="techCategory === item.value ? 'solid' : 'ghost'"
                     :aria-pressed="techCategory === item.value"
                     @click="techCategory = item.value"
                   />

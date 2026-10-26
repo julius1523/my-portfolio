@@ -38,7 +38,7 @@ function goHome() {
           label="Back to home"
           icon="i-lucide-arrow-left"
           size="lg"
-          class="rounded-lg"
+          class="rounded-xl"
           @click="goHome"
         />
       </div>

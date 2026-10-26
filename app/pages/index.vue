@@ -2,7 +2,7 @@
 useScrollSpy(sections.map(s => s.id))
 useSeoMeta({
   title: 'Julius Dolana',
-  description: 'Portfolio of Julius Dolana'
+  description: 'Portfolio of Julius Dolana | Web Developer'
 })
 </script>
 
