@@ -2,7 +2,8 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
-    '@vueuse/nuxt'
+    '@vueuse/nuxt',
+    '@vercel/analytics'
   ],
   devtools: {
     enabled: false
