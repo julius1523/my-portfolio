@@ -2,7 +2,6 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
-    '@nuxt/image',
     '@vueuse/nuxt'
   ],
   devtools: {
@@ -10,15 +9,6 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      link: [
-        {
-          rel: 'preload',
-          as: 'font',
-          type: 'font/woff2',
-          href: '/fonts/nunito-latin-wght-normal.woff2',
-          crossorigin: 'anonymous'
-        }
-      ],
       script: [
         {
           innerHTML: 'document.documentElement.dataset.section = location.hash.slice(1) || "home"'
@@ -31,12 +21,6 @@ export default defineNuxtConfig({
     public: { apiBase: 'http://localhost:8000/api/public', web3formsKey: '' }
   },
   compatibilityDate: '2026-06-30',
-  nitro: {
-    prerender: {
-      crawlLinks: false,
-      routes: ['/']
-    }
-  },
   eslint: {
     config: {
       stylistic: {
