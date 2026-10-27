@@ -18,10 +18,7 @@ watch(y, (now, prev) => {
     <Transition name="scroll-top">
       <UButton
         v-show="visible"
-        class="cursor-pointer fixed bottom-5 right-5 z-50 rounded-full sm:bottom-4 sm:right-4
-               bg-default/60 backdrop-blur-md backdrop-saturate-150
-               text-default ring ring-default shadow-lg
-               hover:bg-elevated/70 active:bg-elevated/80"
+        class="pill fixed bottom-5 right-5 z-50 size-11 cursor-pointer justify-center rounded-full p-0 text-muted transition-colors hover:bg-default/80 hover:text-highlighted sm:bottom-4 sm:right-4"
         icon="i-lucide-arrow-up"
         variant="ghost"
         color="neutral"

@@ -7,95 +7,115 @@ const colorModeLabel = computed(() =>
 )
 
 function select(id: string) {
-  if (open.value) {
-    open.value = false
-  }
+  open.value = false
   goTo(id)
 }
 </script>
 
 <template>
-  <UHeader
-    v-model:open="open"
-    class="[--ui-header-height:3.5rem]"
-    :ui="{
-      content: '[--ui-header-height:3.5rem] group data-[state=closed]:animate-[menu-hold_200ms_linear]',
-      body: 'group-data-[state=open]:animate-[slide-y-in_250ms_ease-out] group-data-[state=closed]:animate-[slide-y-out_200ms_ease-in_forwards]',
-      overlay: '[--ui-header-height:3.5rem]'
-    }"
-  >
-    <template #left>
-      <UIcon
-        name="i-custom-app-logo"
-        class="size-8 text-primary"
-        role="button"
-        tabindex="0"
-        aria-label="App Logo"
-        @click="select('home')"
-        @keydown.enter="select('home')"
+  <header class="pointer-events-none fixed inset-x-0 top-3 z-50 sm:top-4">
+    <Transition name="fade">
+      <div
+        v-if="open"
+        class="pointer-events-auto fixed inset-0 -z-10 bg-default/60 backdrop-blur-sm lg:hidden"
+        @click="open = false"
       />
-    </template>
+    </Transition>
 
-    <template #right>
-      <nav class="hidden lg:flex items-center gap-1.5">
-        <UButton
-          v-for="s in sections"
-          :key="s.id"
-          :label="s.label"
-          :data-nav="s.id"
-          class="rounded-md text-muted transition-colors hover:text-highlighted"
-          color="neutral"
-          variant="link"
-          @click="select(s.id)"
-        />
-      </nav>
-
-      <UTooltip
-        :text="colorModeLabel"
-        arrow
-        ignore-non-keyboard-focus
-      >
-        <AppColorModeButton class="text-muted transition-colors hover:text-highlighted" />
-      </UTooltip>
-    </template>
-
-    <template #toggle="{ open: isOpen, toggle }">
+    <UContainer class="relative flex items-center justify-between">
       <UButton
-        class="lg:hidden p-1.5"
+        class="pill size-11 justify-center rounded-full p-0 transition-transform hover:scale-105 hover:bg-default/80"
         color="neutral"
-        variant="link"
-        :aria-label="isOpen ? 'Close menu' : 'Open menu'"
-        @click="toggle"
+        variant="ghost"
+        aria-label="Back to top"
+        @click="select('home')"
       >
-        <span class="grid size-4">
-          <Transition
-            name="icon-swap"
-            appear
-          >
-            <UIcon
-              :key="isOpen ? 'close' : 'menu'"
-              :name="isOpen ? 'i-lucide-x' : 'i-lucide-menu'"
-              class="col-start-1 row-start-1 size-4 text-muted transition-colors hover:text-highlighted"
-            />
-          </Transition>
-        </span>
-      </UButton>
-    </template>
-
-    <template #body>
-      <nav class="flex flex-col gap-1.5">
-        <UButton
-          v-for="s in sections"
-          :key="s.id"
-          :label="s.label"
-          :data-nav="s.id"
-          class="rounded-md text-muted transition-colors hover:text-highlighted -mx-2.5"
-          color="neutral"
-          variant="link"
-          size="xl"
-          @click="select(s.id)"
+        <UIcon
+          name="i-custom-app-logo"
+          class="size-8 text-primary"
         />
-      </nav>
-    </template>
-  </UHeader>
+      </UButton>
+
+      <div class="flex items-center gap-2">
+        <nav
+          class="pill flex items-center gap-0.5 lg:px-2"
+          aria-label="Main"
+        >
+          <UButton
+            v-for="s in sections"
+            :key="s.id"
+            :label="s.label"
+            :data-nav="s.id"
+            class="hidden rounded-full px-3.5 py-1.5 text-sm text-muted transition-colors hover:text-highlighted lg:inline-flex"
+            color="neutral"
+            variant="link"
+            @click="select(s.id)"
+          />
+
+          <UButton
+            class="size-8 justify-center rounded-full p-0 lg:hidden"
+            color="neutral"
+            variant="link"
+            :aria-label="open ? 'Close menu' : 'Open menu'"
+            :aria-expanded="open"
+            aria-controls="mobile-menu"
+            @click="open = !open"
+          >
+            <span class="grid size-4">
+              <Transition
+                name="icon-swap"
+                appear
+              >
+                <UIcon
+                  :key="open ? 'close' : 'menu'"
+                  :name="open ? 'i-lucide-x' : 'i-lucide-menu'"
+                  class="col-start-1 row-start-1 size-4 text-muted"
+                />
+              </Transition>
+            </span>
+          </UButton>
+        </nav>
+
+        <div class="pill max-lg:order-first">
+          <UTooltip
+            :text="colorModeLabel"
+            arrow
+            ignore-non-keyboard-focus
+          >
+            <AppColorModeButton class="text-muted transition-colors hover:text-highlighted" />
+          </UTooltip>
+        </div>
+      </div>
+
+      <Transition name="menu">
+        <div
+          v-if="open"
+          id="mobile-menu"
+          class="pointer-events-auto absolute inset-x-4 top-full mt-2 rounded-3xl bg-default/90 p-2 shadow-xl shadow-black/10 ring ring-default backdrop-blur-xl sm:inset-x-6 lg:hidden"
+        >
+          <nav
+            class="flex flex-col gap-0.5"
+            aria-label="Mobile"
+          >
+            <UButton
+              v-for="(s, i) in sections"
+              :key="s.id"
+              :data-nav="s.id"
+              :style="{ '--i': i }"
+              class="group w-full justify-between rounded-2xl px-4 py-3 text-base text-muted hover:bg-elevated/60 hover:text-highlighted"
+              color="neutral"
+              variant="ghost"
+              @click="select(s.id)"
+            >
+              {{ s.label }}
+              <UIcon
+                name="i-lucide-arrow-up-right"
+                class="size-4 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
+              />
+            </UButton>
+          </nav>
+        </div>
+      </Transition>
+    </UContainer>
+  </header>
 </template>

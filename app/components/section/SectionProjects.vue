@@ -4,15 +4,20 @@ import { portfolio } from '~/data/portfolio'
 const { projects } = portfolio
 const root = ref<HTMLElement>()
 const { reveal } = useScrollReveal(root)
+const reduce = useReducedMotion()
 const page = ref(1)
+const itemsPerPage = 4
 const paginatedProjects = computed(() => {
-  const start = (page.value - 1) * projects.itemsPerPage
-  return projects.items.slice(start, start + projects.itemsPerPage)
+  const start = (page.value - 1) * itemsPerPage
+  return projects.items.slice(start, start + itemsPerPage)
 })
 
 watch(page, async () => {
   await nextTick(reveal)
-  root.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  root.value?.scrollIntoView({
+    behavior: reduce.value ? 'auto' : 'smooth',
+    block: 'start'
+  })
 })
 </script>
 
@@ -32,13 +37,12 @@ watch(page, async () => {
           }"
         />
         <UPageGrid
-          class="sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+          class="flex flex-col gap-10"
           data-reveal
         >
           <div
-            v-for="item in paginatedProjects"
+            v-for="(item, index) in paginatedProjects"
             :key="item.title"
-            data-reveal
             class="h-full"
           >
             <UPageCard
@@ -46,28 +50,43 @@ watch(page, async () => {
               :description="item.description"
               :to="item.to"
               target="_blank"
-              variant="solid"
+              variant="naked"
+              orientation="horizontal"
+              :reverse="$display.lg ? index % 2 === 1 : true"
               :ui="{
-                root: 'group rounded-3xl h-full shadow-sm bg-white dark:bg-zinc-500/5 text-gray-900 dark:text-white border-2 border-transparent transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary-500 hover:bg-white dark:hover:bg-zinc-500/5',
-                container: 'p-4 sm:p-4',
-                title: 'line-clamp-1 text-gray-900 dark:text-white',
-                description: 'line-clamp-2'
+                root: 'group rounded-3xl h-full hover:bg-transparent focus-visible:outline-primary',
+                header: 'mb-2',
+                title: 'text-base sm:text-xl'
               }"
             >
+              <div class="aspect-video w-full overflow-hidden rounded-2xl">
+                <img
+                  :src="item.image"
+                  :alt="item.title"
+                  class="object-top transition-transform duration-300 ease-out
+                         group-hover:scale-105 group-focus-visible:scale-105"
+                >
+              </div>
+
               <template #header>
-                <div class="relative overflow-hidden rounded-xl isolate">
-                  <img
-                    :src="item.image"
-                    :alt="item.title"
-                    class="w-full object-cover"
-                  >
-                  <UBadge
-                    :label="item.category"
-                    variant="solid"
-                    size="sm"
-                    class="absolute top-3 left-3 rounded-md bg-zinc-700 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                <span class="text-sm text-muted">{{ item.category }}</span>
+              </template>
+
+              <template #title>
+                <span
+                  class="inline-flex items-center gap-2 transition-colors duration-200 ease-out
+                         group-hover:text-primary group-focus-visible:text-primary"
+                >
+                  {{ item.title }}
+                  <UIcon
+                    name="i-lucide-arrow-up-right"
+                    class="size-5 shrink-0 transition duration-200 ease-out
+                           opacity-100 translate-x-0
+                           lg:opacity-0 lg:-translate-x-1
+                           lg:group-hover:opacity-100 lg:group-hover:translate-x-0
+                           lg:group-focus-visible:opacity-100 lg:group-focus-visible:translate-x-0"
                   />
-                </div>
+                </span>
               </template>
 
               <template #footer>
@@ -78,7 +97,7 @@ watch(page, async () => {
                     :label="tech"
                     variant="soft"
                     color="primary"
-                    size="sm"
+                    size="md"
                     class="rounded-full"
                   />
                 </div>
@@ -93,10 +112,18 @@ watch(page, async () => {
         >
           <UPagination
             v-model:page="page"
-            :items-per-page="projects.itemsPerPage"
+            :items-per-page="itemsPerPage"
             :total="projects.items.length"
             variant="outline"
             active-variant="solid"
+            size="xl"
+            :ui="{
+              item: 'rounded-full',
+              first: 'rounded-full',
+              prev: 'rounded-full',
+              next: 'rounded-full',
+              last: 'rounded-full'
+            }"
           />
         </div>
       </div>

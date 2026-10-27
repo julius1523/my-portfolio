@@ -76,7 +76,6 @@ watch(techCategory, () => nextTick(reveal))
                   <div
                     v-for="item in filteredTechStacks"
                     :key="item.name"
-                    data-reveal
                   >
                     <UPageCard
                       :title="item.name"
@@ -93,6 +92,12 @@ watch(techCategory, () => nextTick(reveal))
                     />
                   </div>
                 </UPageGrid>
+              </div>
+              <div
+                class="text-xs italic mt-3"
+                data-reveal
+              >
+                *The order is arranged from most frequently used to least frequently used.*
               </div>
             </template>
           </UPageFeature>

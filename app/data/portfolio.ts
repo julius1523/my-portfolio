@@ -82,32 +82,33 @@ export const portfolio = {
       { label: 'Learning', value: 'learning' }
     ],
     techStacks: [
-      { category: 'core', name: 'HTML5', icon: 'i-devicon-html5' },
-      { category: 'core', name: 'CSS3', icon: 'i-devicon-css3' },
-      { category: 'core', name: 'JavaScript', icon: 'i-logos-javascript' },
       { category: 'core', name: 'Vue.js', icon: 'i-logos-vue' },
       { category: 'core', name: 'Vuetify', icon: 'i-logos-vuetifyjs' },
-      { category: 'core', name: 'PHP', icon: 'i-logos-php' },
+      { category: 'core', name: 'JavaScript', icon: 'i-logos-javascript' },
+      { category: 'core', name: 'HTML5', icon: 'i-devicon-html5' },
+      { category: 'core', name: 'CSS3', icon: 'i-devicon-css3' },
       { category: 'core', name: 'Laravel', icon: 'i-logos-laravel' },
-      { category: 'core', name: 'CodeIgniter', icon: 'i-logos-codeigniter-icon' },
+      { category: 'core', name: 'PHP', icon: 'i-logos-php' },
       { category: 'core', name: 'MySQL', icon: 'i-logos-mysql-icon' },
-      { category: 'tools', name: 'Bootstrap', icon: 'i-logos-bootstrap' },
-      { category: 'tools', name: 'jQuery', icon: 'i-devicon-jquery' },
-      { category: 'tools', name: 'Axios', icon: 'i-logos-axios' },
-      { category: 'tools', name: 'Pinia', icon: 'i-logos-pinia' },
-      { category: 'tools', name: 'Vite', icon: 'i-logos-vitejs' },
-      { category: 'tools', name: 'PostgreSQL', icon: 'i-logos-postgresql' },
-      { category: 'tools', name: 'GitHub', icon: 'i-simple-icons-github' },
+      { category: 'core', name: 'CodeIgniter', icon: 'i-logos-codeigniter-icon' },
       { category: 'tools', name: 'VS Code', icon: 'i-logos-visual-studio-code' },
-      { category: 'tools', name: 'cPanel', icon: 'i-logos-cpanel' },
-      { category: 'tools', name: 'Canva', icon: 'i-bxl-canva' },
-      { category: 'tools', name: 'Photoshop', icon: 'i-logos-adobe-photoshop' },
-      { category: 'tools', name: 'CapCut', icon: 'i-hugeicons-capcut' },
       { category: 'tools', name: 'ChatGPT', icon: 'i-hugeicons-chat-gpt' },
       { category: 'tools', name: 'Claude', icon: 'i-logos-claude-icon' },
+      { category: 'tools', name: 'GitHub', icon: 'i-simple-icons-github' },
+      { category: 'tools', name: 'Axios', icon: 'i-logos-axios' },
+      { category: 'tools', name: 'Vite', icon: 'i-logos-vitejs' },
+      { category: 'tools', name: 'cPanel', icon: 'i-logos-cpanel' },
+      { category: 'tools', name: 'Photoshop', icon: 'i-logos-adobe-photoshop' },
+      { category: 'tools', name: 'Canva', icon: 'i-bxl-canva' },
+      { category: 'tools', name: 'CapCut', icon: 'i-hugeicons-capcut' },
+      { category: 'tools', name: 'Pinia', icon: 'i-logos-pinia' },
+      { category: 'tools', name: 'PostgreSQL', icon: 'i-logos-postgresql' },
+      { category: 'tools', name: 'Bootstrap', icon: 'i-logos-bootstrap' },
+      { category: 'tools', name: 'jQuery', icon: 'i-devicon-jquery' },
       { category: 'cloud', name: 'Render', icon: 'i-simple-icons-render' },
       { category: 'cloud', name: 'Neon', icon: 'i-logos-neon-icon' },
       { category: 'cloud', name: 'Cloudflare R2', icon: 'i-logos-cloudflare-icon' },
+      { category: 'cloud', name: 'Vercel', icon: 'i-logos-vercel-icon' },
       { category: 'learning', name: 'Nuxt', icon: 'i-logos-nuxt-icon' },
       { category: 'learning', name: 'Tailwind CSS', icon: 'i-logos-tailwindcss-icon' },
       { category: 'learning', name: 'UnoCSS', icon: 'i-logos-unocss' },
@@ -137,13 +138,12 @@ export const portfolio = {
 
   projects: {
     title: 'Projects',
-    description: `My work includes web applications, user manuals, and an audiovisual presentation.\nAcross these projects, I focus on clear content, consistent design, and thoughtful presentation.`,
-    itemsPerPage: 6,
+    description: `A collection of web applications, UI/UX prototypes, technical documentation, and multimedia projects.\nMy work focuses on building accessible digital services, improving user experiences, and creating clear, user-friendly content.`,
     items: [
       {
         category: 'Web Development',
         title: 'Real Property Tax Online Payment Services',
-        description: 'Citizens request their statement of account and pay online.',
+        description: 'Developed and enhanced a web application that allows citizens to request statements of account and pay real property taxes online, reducing the need for in-person transactions.',
         image: '/images/RPTOPS.webp',
         to: 'https://rptops.egovcarmona.ph/index',
         stack: ['Laravel', 'Vue', 'Vuetify', 'MySQL']
@@ -151,7 +151,7 @@ export const portfolio = {
       {
         category: 'Web Development',
         title: 'Feedback Mechanism',
-        description: 'Citizens submit their feedback for a service availed with admin panel.',
+        description: 'Developed and redesigned a web application that enables citizens to submit service feedback and employee ratings, with an admin panel for centralized feedback management.',
         image: '/images/Feedback.webp',
         to: 'https://feedback.egovcarmona.ph/index',
         stack: ['Laravel', 'Vue', 'Vuetify', 'MySQL']
@@ -159,7 +159,7 @@ export const portfolio = {
       {
         category: 'Web Development',
         title: 'Citizen\'s Charter',
-        description: 'Citizens submit their feedback for a service availed with admin panel.',
+        description: 'Developed a single-page application that allows citizens to browse 320+ government services across 26 offices, with an admin interface for managing service information.',
         image: '/images/Charter.webp',
         to: 'https://citizencharter.egovcarmona.ph/',
         stack: ['Laravel', 'Vue', 'Vuetify', 'MySQL']
@@ -167,7 +167,7 @@ export const portfolio = {
       {
         category: 'Web Development',
         title: 'Muntinlupa Public Wi-Fi Captive Portal',
-        description: 'Citizens log in to the captive portal to access public Wi-Fi services.',
+        description: 'Rebuilt an outdated WordPress captive portal using Laravel and Bootstrap, providing a mobile-friendly login interface for citizens accessing Muntinlupa City’s public Wi-Fi service.',
         image: '/images/Wi-Fi.webp',
         to: '/files/OCR.pdf',
         stack: ['Laravel', 'Bootstrap']
@@ -175,7 +175,7 @@ export const portfolio = {
       {
         category: 'UI/UX Design',
         title: 'Optical Character Recognition Mobile App Prototype',
-        description: 'Users capture or upload images to extract text using this app.',
+        description: 'Designed an interactive Figma prototype demonstrating the user flows and interface of a mobile app for capturing or uploading images and extracting text through OCR.',
         image: '/images/OCR.webp',
         to: 'https://www.figma.com/proto/nlt80mynZCxv0901T9eW8D/OCR--Revamped-?node-id=6-57&t=GiNRoszD1nomrrA9-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
         stack: ['Figma']
@@ -183,7 +183,7 @@ export const portfolio = {
       {
         category: 'Technical Documentation',
         title: 'RPTOPS User\'s Manual',
-        description: 'Guides users through requesting, viewing, and paying their real property tax statements of account.',
+        description: 'Created a step-by-step user manual explaining how citizens can request statements of account, view tax details, and complete real property tax payments online.',
         image: '/images/RPTOPS_Users_Manual.webp',
         to: '/files/RPTOPS_Users_Manual.pdf',
         stack: ['Photoshop']
@@ -191,7 +191,7 @@ export const portfolio = {
       {
         category: 'Technical Documentation',
         title: 'Feedback Mechanism User\'s Manual',
-        description: 'Guides users in submitting feedback and admins in managing feedback, departments, and employees.',
+        description: 'Created a user manual covering citizen feedback submissions and administrative tasks, including managing feedback records, departments, employees, and service ratings.',
         image: '/images/Feedback_Users_Manual.webp',
         to: '/files/Feedback_Users_Manual.pdf',
         stack: ['Photoshop']
@@ -199,7 +199,7 @@ export const portfolio = {
       {
         category: 'Technical Documentation',
         title: 'Citizen\'s Charter User\'s Manual',
-        description: 'Guides users in browsing government services and admins in managing service information.',
+        description: 'Created a user manual guiding citizens through browsing government services and administrators through managing service details and information.',
         image: '/images/Charter_Users_Manual.webp',
         to: '/files/Charter_Users_Manual.pdf',
         stack: ['Photoshop']
@@ -207,7 +207,7 @@ export const portfolio = {
       {
         category: 'Technical Documentation',
         title: 'EBOSS Online User\'s Manual',
-        description: 'Guides users through applying for, renewing, and managing business permits online.',
+        description: 'Created a step-by-step user manual to help business owners navigate the online business permitting system, including permit applications, renewals, and account management.',
         image: '/images/EBOSS_Online_Users_Manual.webp',
         to: '/files/EBOSS_Online_Users_Manual.pdf',
         stack: ['Photoshop']
@@ -215,7 +215,7 @@ export const portfolio = {
       {
         category: 'Technical Documentation',
         title: 'EBOSS Tri-Fold',
-        description: 'Provides a quick guide to business permit applications, renewals, and requirements.',
+        description: 'Designed an informational tri-fold brochure summarizing the online business permit application and renewal processes, requirements, and essential steps for business owners.',
         image: '/images/EBOSS_Trifold.webp',
         to: '/files/EBOSS_Trifold.pdf',
         stack: ['Photoshop']
@@ -223,7 +223,7 @@ export const portfolio = {
       {
         category: 'Technical Documentation',
         title: 'RPT Collection User\'s Manual',
-        description: 'Guides administrators through managing real property tax collections and payment records.',
+        description: 'Created a user manual documenting administrative workflows for managing real property tax collections, processing payments, and maintaining collection records.',
         image: '/images/RPT_Collection_Users_Manual.webp',
         to: '/files/RPT_Collection_Users_Manual.pdf',
         stack: ['Canva', 'Photoshop']
@@ -231,7 +231,7 @@ export const portfolio = {
       {
         category: 'Multimedia Production',
         title: 'Audio Visual Presentation',
-        description: 'Showcases the features and capabilities of the City of Carmona\'s Emergency Response System.',
+        description: 'Produced an audiovisual presentation highlighting the features, capabilities, and purpose of the City of Carmona’s Emergency Response System.',
         image: '/images/AVP.webp',
         to: 'https://drive.google.com/file/d/14Fxqkbm4wNeh94Ni4ht0SKaF0VehTdsi/view',
         stack: ['CapCut']

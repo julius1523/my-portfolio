@@ -1,14 +1,6 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-/* @font-face {
-  font-family: 'Nunito';
-  src: url('/fonts/nunito-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 1000;
-  font-style: normal;
-  font-display: block;
-} */
-
 @theme {
   --font-sans: 'Nunito', sans-serif;
   --font-weight-normal: 500;
@@ -76,6 +68,14 @@
   --ui-border-muted: var(--ui-color-neutral-700);
 }
 
+:root {
+  --ui-header-height: 5rem;
+}
+
+body {
+  padding-top: var(--ui-header-height);
+}
+
 html {
   scrollbar-gutter: stable;
 }
@@ -98,18 +98,42 @@ html[data-section="contact"] [data-nav="contact"] {
   }
 }
 
-@keyframes menu-hold {
-  from { opacity: 1; }
-  to   { opacity: 1; }
+@utility pill {
+  @apply pointer-events-auto rounded-full bg-default/80 p-1.5 shadow-lg shadow-black/5 ring ring-default backdrop-blur-md;
 }
-@keyframes slide-y-in {
-  from { opacity: 0; transform: translateY(-1rem); }
-  to   { opacity: 1; transform: translateY(0); }
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
 }
-@keyframes slide-y-out {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(-1rem); }
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
+
+.menu-enter-active {
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: top;
+}
+.menu-leave-active {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  transform-origin: top;
+}
+.menu-enter-from,
+.menu-leave-to {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+}
+
+.menu-enter-active {
+  animation: menu-item-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 40ms + 60ms);
+}
+@keyframes menu-item-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
 @keyframes form-error-in {
   from { opacity: 0; transform: translateY(-4px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -126,7 +150,6 @@ html[data-section="contact"] [data-nav="contact"] {
   animation: none;
   mix-blend-mode: normal;
 }
-
 
 .scroll-top-enter-active,
 .scroll-top-leave-active {

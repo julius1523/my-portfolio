@@ -53,7 +53,7 @@ function toggle(event: MouseEvent) {
 
 <template>
   <UButton
-    class="p-1.5"
+    class="size-8 justify-center rounded-full p-0"
     color="neutral"
     variant="link"
     aria-label="Toggle color mode"
@@ -69,7 +69,7 @@ function toggle(event: MouseEvent) {
       />
       <UIcon
         name="i-lucide-moon"
-        class="absolute inset-0 size-4 hidden dark:block"
+        class="absolute inset-0 hidden size-4 dark:block"
       />
     </span>
   </UButton>

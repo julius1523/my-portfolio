@@ -41,7 +41,7 @@ export function useForm<S extends z.ZodObject>(options: UseFormOptions<S>) {
         toast.add({
           title: options.successMessage ?? 'Saved successfully.',
           icon: 'i-lucide-circle-check',
-          color: 'success'
+          color: 'primary'
         })
       }
 
