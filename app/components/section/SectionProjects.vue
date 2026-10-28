@@ -37,7 +37,7 @@ watch(page, async () => {
           }"
         />
         <UPageGrid
-          class="flex flex-col gap-10"
+          class="flex flex-col gap-15"
           data-reveal
         >
           <div
@@ -56,7 +56,7 @@ watch(page, async () => {
               :ui="{
                 root: 'group rounded-3xl h-full hover:bg-transparent focus-visible:outline-primary',
                 header: 'mb-2',
-                title: 'text-base sm:text-xl'
+                title: 'text-xl sm:text-2xl text-primary'
               }"
             >
               <div class="aspect-video w-full overflow-hidden rounded-2xl">
@@ -72,33 +72,34 @@ watch(page, async () => {
                 <span class="text-sm text-muted">{{ item.category }}</span>
               </template>
 
-              <template #title>
-                <span
-                  class="inline-flex items-center gap-2 transition-colors duration-200 ease-out
-                         group-hover:text-primary group-focus-visible:text-primary"
-                >
-                  {{ item.title }}
-                  <UIcon
-                    name="i-lucide-arrow-up-right"
-                    class="size-5 shrink-0 transition duration-200 ease-out
-                           opacity-100 translate-x-0
-                           lg:opacity-0 lg:-translate-x-1
-                           lg:group-hover:opacity-100 lg:group-hover:translate-x-0
-                           lg:group-focus-visible:opacity-100 lg:group-focus-visible:translate-x-0"
-                  />
-                </span>
-              </template>
-
               <template #footer>
-                <div class="flex flex-wrap gap-1.5">
-                  <UBadge
-                    v-for="tech in item.stack"
-                    :key="tech"
-                    :label="tech"
-                    variant="soft"
+                <div class="flex flex-col items-start gap-4">
+                  <div class="flex flex-wrap gap-1.5">
+                    <UBadge
+                      v-for="tech in item.stack"
+                      :key="tech"
+                      :label="tech"
+                      variant="soft"
+                      color="secondary"
+                      size="md"
+                      class="rounded-full"
+                    />
+                  </div>
+
+                  <UButton
+                    as="span"
+                    label="View Project"
+                    variant="link"
                     color="primary"
-                    size="md"
-                    class="rounded-full"
+                    trailing-icon="i-lucide-arrow-right"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    size="lg"
+                    class="px-0 transition duration-300 ease-out
+                          lg:opacity-0 lg:-translate-x-4
+                          lg:group-hover:opacity-100 lg:group-hover:translate-x-0
+                          lg:group-focus-visible:opacity-100 lg:group-focus-visible:translate-x-0"
+                    :ui="{ trailingIcon: 'size-5 max-lg:hidden transition-transform duration-200 lg:group-hover:translate-x-1' }"
                   />
                 </div>
               </template>
@@ -114,15 +115,16 @@ watch(page, async () => {
             v-model:page="page"
             :items-per-page="itemsPerPage"
             :total="projects.items.length"
-            variant="outline"
-            active-variant="solid"
-            size="xl"
+            :show-controls="false"
+            show-edges
+            active-variant="subtle"
+            size="lg"
             :ui="{
-              item: 'rounded-full',
-              first: 'rounded-full',
-              prev: 'rounded-full',
-              next: 'rounded-full',
-              last: 'rounded-full'
+              item: 'rounded-full size-11 p-0 justify-center text-muted',
+              first: 'rounded-full size-11 p-0 justify-center text-muted',
+              prev: 'rounded-full size-11 p-0 justify-center text-muted',
+              next: 'rounded-full size-11 p-0 justify-center text-muted',
+              last: 'rounded-full size-11 p-0 justify-center text-muted'
             }"
           />
         </div>

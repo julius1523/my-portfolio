@@ -22,6 +22,14 @@ export default defineNuxtConfig({
     public: { apiBase: 'http://localhost:8000/api/public', web3formsKey: '' }
   },
   compatibilityDate: '2026-06-30',
+  vite: {
+    optimizeDeps: {
+      include: [
+        'gsap',
+        'zod'
+      ]
+    }
+  },
   eslint: {
     config: {
       stylistic: {

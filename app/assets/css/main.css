@@ -151,6 +151,16 @@ html[data-section="contact"] [data-nav="contact"] {
   mix-blend-mode: normal;
 }
 
+.header-slide-enter-active,
+.header-slide-leave-active {
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.header-slide-enter-from,
+.header-slide-leave-to {
+  opacity: 0;
+  transform: translateY(calc(-100% - 1.5rem));
+}
+
 .scroll-top-enter-active,
 .scroll-top-leave-active {
   transition: opacity 0.25s ease, transform 0.25s ease;

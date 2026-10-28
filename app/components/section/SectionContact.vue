@@ -13,7 +13,7 @@ useScrollReveal(root)
     id="contact"
     ref="root"
   >
-    <UContainer class="pb-10 lg:pb-20">
+    <UContainer class="pb-5 lg:pb-15">
       <div class="flex flex-col gap-10 sm:gap-18">
         <UPageHeader
           :title="contact.title"
@@ -115,14 +115,10 @@ useScrollReveal(root)
               <UButton
                 type="submit"
                 label="Send Email"
-                icon="i-lucide-send"
                 :loading="loading"
                 :disabled="!isValid"
                 size="xl"
-                class="w-full lg:w-auto justify-center rounded-full py-3"
-                :ui="{
-                  leadingIcon: 'size-5'
-                }"
+                class="w-full lg:w-44 justify-center rounded-full py-3"
               />
             </UForm>
           </UCard>
