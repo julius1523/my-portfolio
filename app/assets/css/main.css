@@ -72,12 +72,17 @@
   --ui-header-height: 5rem;
 }
 
-body {
-  padding-top: var(--ui-header-height);
+html, body {
+  min-width: 320px;
+  overflow-x: auto;
 }
 
 html {
   scrollbar-gutter: stable;
+}
+
+body {
+  padding-top: var(--ui-header-height);
 }
 
 section[id] {

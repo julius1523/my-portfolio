@@ -79,6 +79,9 @@ useScrollReveal(root)
                   autocomplete="name"
                   size="xl"
                   class="w-full"
+                  :ui="{
+                    base: 'rounded-lg'
+                  }"
                 />
               </UFormField>
 
@@ -94,6 +97,9 @@ useScrollReveal(root)
                   autocomplete="email"
                   size="xl"
                   class="w-full"
+                  :ui="{
+                    base: 'rounded-lg'
+                  }"
                 />
               </UFormField>
 
@@ -109,6 +115,9 @@ useScrollReveal(root)
                   placeholder="Enter your message"
                   size="xl"
                   class="w-full"
+                  :ui="{
+                    base: 'rounded-lg'
+                  }"
                 />
               </UFormField>
 

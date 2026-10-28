@@ -162,7 +162,7 @@ watch(techCategory, () => nextTick(reveal))
                         wrapper: 'items-center min-w-0 w-full',
                         leading: 'mb-5',
                         leadingIcon: 'size-8 text-primary',
-                        title: 'text-sm sm:text-base leading-tight text-center whitespace-pre-line line-clamp-2'
+                        title: 'text-sm sm:text-base leading-tight text-center whitespace-pre'
                       }"
                       variant="soft"
                     />
