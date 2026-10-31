@@ -10,7 +10,7 @@ export interface Project {
 }
 
 export interface TechStack {
-  category: 'core' | 'tools' | 'cloud' | 'learning'
+  category: 'All' | 'Core' | 'Libraries' | 'Databases' | 'Tools' | 'Cloud' | 'Learning'
   name: string
   icon: string
 }
@@ -26,8 +26,11 @@ export const portfolio = {
         label: 'Hire Me',
         to: 'https://www.facebook.com/JuliusDolana',
         trailingIcon: 'i-lucide-arrow-up-right',
-        ui: { trailingIcon: 'size-5' },
-        class: 'w-full sm:w-44 justify-center rounded-full py-3 bg-gradient-to-r from-primary-500 to-primary-700 text-white dark:from-primary-400 dark:to-primary-600 hover:brightness-110 hover:shadow-lg transition duration-300'
+        ui: {
+          trailingIcon:
+            'size-5 transition-all duration-300 lg:w-0 lg:opacity-0 lg:group-hover:w-5 lg:group-hover:opacity-100'
+        },
+        class: 'group w-full sm:w-44 justify-center rounded-full py-3 bg-gradient-to-r from-primary-500 to-primary-700 text-white dark:from-primary-400 dark:to-primary-600 hover:brightness-110 hover:shadow-lg transition duration-300'
       },
       {
         label: 'Download Resume',
@@ -76,45 +79,51 @@ export const portfolio = {
         icon: 'i-lucide-sprout'
       }
     ] satisfies TimelineItem[],
-    techTabs: [
-      { label: 'Core', value: 'core' },
-      { label: 'Libraries & Tools', value: 'tools' },
-      { label: 'Cloud', value: 'cloud' },
-      { label: 'Learning', value: 'learning' }
+    techFilter: [
+      { label: 'Core', value: 'Core' },
+      { label: 'Libraries', value: 'Libraries' },
+      { label: 'Databases', value: 'Databases' },
+      { label: 'Libraries & Tools', value: 'Tools' },
+      { label: 'Cloud', value: 'Cloud' },
+      { label: 'Learning', value: 'Learning' }
     ],
+
     techStacks: [
-      { category: 'core', name: 'Vue.js', icon: 'i-logos-vue' },
-      { category: 'core', name: 'Vuetify', icon: 'i-logos-vuetifyjs' },
-      { category: 'core', name: 'JavaScript', icon: 'i-logos-javascript' },
-      { category: 'core', name: 'HTML5', icon: 'i-thesvg-color:html5' },
-      { category: 'core', name: 'CSS3', icon: 'i-thesvg-color:css3' },
-      { category: 'core', name: 'Laravel', icon: 'i-logos-laravel' },
-      { category: 'core', name: 'PHP', icon: 'i-logos-php' },
-      { category: 'core', name: 'MySQL', icon: 'i-logos-mysql-icon' },
-      { category: 'core', name: 'CodeIgniter', icon: 'i-logos-codeigniter-icon' },
-      { category: 'tools', name: 'VS Code', icon: 'i-thesvg-color:visual-studio-code' },
-      { category: 'tools', name: 'ChatGPT', icon: 'i-thesvg-color:openai-chatgpt' },
-      { category: 'tools', name: 'Claude', icon: 'i-logos-claude-icon' },
-      { category: 'tools', name: 'GitHub', icon: 'i-simple-icons-github' },
-      { category: 'tools', name: 'Axios', icon: 'i-thesvg-color:axios' },
-      { category: 'tools', name: 'Vite', icon: 'i-logos-vitejs' },
-      { category: 'tools', name: 'cPanel', icon: 'i-logos-cpanel' },
-      { category: 'tools', name: 'Photoshop', icon: 'i-logos-adobe-photoshop' },
-      { category: 'tools', name: 'Canva', icon: 'i-thesvg-color:canva' },
-      { category: 'tools', name: 'CapCut', icon: 'i-selfhst-capcut' },
-      { category: 'tools', name: 'Pinia', icon: 'i-logos-pinia' },
-      { category: 'tools', name: 'PostgreSQL', icon: 'i-logos-postgresql' },
-      { category: 'tools', name: 'Bootstrap', icon: 'i-logos-bootstrap' },
-      { category: 'tools', name: 'jQuery', icon: 'i-devicon-jquery' },
-      { category: 'cloud', name: 'Render', icon: 'i-thesvg-color:render' },
-      { category: 'cloud', name: 'Vercel', icon: 'i-logos-vercel-icon' },
-      { category: 'cloud', name: 'Neon', icon: 'i-logos-neon-icon' },
-      { category: 'cloud', name: 'Cloudflare R2', icon: 'i-logos-cloudflare-icon' },
-      { category: 'learning', name: 'Nuxt', icon: 'i-logos-nuxt-icon' },
-      { category: 'learning', name: 'Tailwind CSS', icon: 'i-logos-tailwindcss-icon' },
-      { category: 'learning', name: 'UnoCSS', icon: 'i-logos-unocss' },
-      { category: 'learning', name: 'TypeScript', icon: 'i-logos-typescript-icon' },
-      { category: 'learning', name: 'Figma', icon: 'i-logos-figma' }
+      { category: 'Core', name: 'Vue.js', icon: 'i-logos-vue' },
+      { category: 'Core', name: 'Vuetify', icon: 'i-logos-vuetifyjs' },
+      { category: 'Core', name: 'JavaScript', icon: 'i-logos-javascript' },
+      { category: 'Core', name: 'HTML5', icon: 'i-thesvg-color:html5' },
+      { category: 'Core', name: 'CSS3', icon: 'i-thesvg-color:css3' },
+      { category: 'Core', name: 'Laravel', icon: 'i-logos-laravel' },
+      { category: 'Core', name: 'PHP', icon: 'i-logos-php' },
+
+      { category: 'Libraries', name: 'Axios', icon: 'i-thesvg-color:axios' },
+      { category: 'Libraries', name: 'CodeIgniter', icon: 'i-logos-codeigniter-icon' },
+      { category: 'Libraries', name: 'Pinia', icon: 'i-logos-pinia' },
+      { category: 'Libraries', name: 'Bootstrap', icon: 'i-logos-bootstrap' },
+      { category: 'Libraries', name: 'jQuery', icon: 'i-devicon-jquery' },
+
+      { category: 'Databases', name: 'MySQL', icon: 'i-logos-mysql-icon' },
+      { category: 'Databases', name: 'PostgreSQL', icon: 'i-logos-postgresql' },
+
+      { category: 'Tools', name: 'VS Code', icon: 'i-thesvg-color:visual-studio-code' },
+      { category: 'Tools', name: 'GitHub', icon: 'i-simple-icons-github' },
+      { category: 'Tools', name: 'Node.js', icon: 'i-logos-nodejs-icon-alt' },
+      { category: 'Tools', name: 'Vite', icon: 'i-logos-vitejs' },
+      { category: 'Tools', name: 'cPanel', icon: 'i-logos-cpanel' },
+      { category: 'Tools', name: 'ChatGPT', icon: 'i-thesvg-color:openai-chatgpt' },
+      { category: 'Tools', name: 'Claude', icon: 'i-logos-claude-icon' },
+
+      { category: 'Cloud', name: 'Render', icon: 'i-thesvg-color:render' },
+      { category: 'Cloud', name: 'Vercel', icon: 'i-logos-vercel-icon' },
+      { category: 'Cloud', name: 'Neon', icon: 'i-logos-neon-icon' },
+      { category: 'Cloud', name: 'Cloudflare R2', icon: 'i-logos-cloudflare-icon' },
+
+      { category: 'Learning', name: 'Nuxt', icon: 'i-logos-nuxt-icon' },
+      { category: 'Learning', name: 'Tailwind CSS', icon: 'i-logos-tailwindcss-icon' },
+      { category: 'Learning', name: 'UnoCSS', icon: 'i-logos-unocss' },
+      { category: 'Learning', name: 'TypeScript', icon: 'i-logos-typescript-icon' },
+      { category: 'Learning', name: 'Figma', icon: 'i-logos-figma' }
     ] satisfies TechStack[],
     education: [
       {
@@ -237,13 +246,20 @@ export const portfolio = {
         to: 'https://drive.google.com/file/d/14Fxqkbm4wNeh94Ni4ht0SKaF0VehTdsi/view',
         stack: ['CapCut']
       }
-    ] satisfies Project[]
+    ] satisfies Project[],
+    projectFilter: [
+      { label: 'All Projects', value: 'All Projects' },
+      { label: 'Web Development', value: 'Web Development' },
+      { label: 'UI/UX Design', value: 'UI/UX Design' },
+      { label: 'Technical Documentation', value: 'Technical Documentation' },
+      { label: 'Multimedia Production', value: 'Multimedia Production' }
+    ]
   },
 
   contact: {
     title: 'Contact',
     description: `Have a project in mind or a role you think I'd be a good fit for? I'd love to hear from you.\nSend me a message, and let's talk about how we can work together.`,
-    email: { icon: 'i-boxicons-envelope-filled', email: 'juliusdolana@icloud.com' },
+    email: { label: 'iCloud Mail', icon: 'i-thesvg:icloud', email: 'juliusdolana@icloud.com' },
     socials: [
       {
         label: 'LinkedIn',

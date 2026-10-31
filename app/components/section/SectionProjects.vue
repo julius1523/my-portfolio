@@ -5,13 +5,26 @@ const { projects } = portfolio
 const root = ref<HTMLElement>()
 const { reveal } = useScrollReveal(root)
 const reduce = useReducedMotion()
+const projectCategory = ref('All Projects')
+const filteredProjects = computed(() => {
+  if (projectCategory.value === 'All Projects') return projects.items
+  return projects.items.filter(item => item.category === projectCategory.value)
+})
 const page = ref(1)
 const itemsPerPage = 4
 const paginatedProjects = computed(() => {
   const start = (page.value - 1) * itemsPerPage
-  return projects.items.slice(start, start + itemsPerPage)
+  return filteredProjects.value.slice(start, start + itemsPerPage)
 })
 
+function projectCategoryCount(category: string) {
+  if (category === 'All Projects') return projects.items.length
+  return projects.items.filter(item => item.category === category).length
+}
+
+watch(projectCategory, () => {
+  page.value = 1
+})
 watch(page, async () => {
   await nextTick(reveal)
   root.value?.scrollIntoView({
@@ -37,9 +50,35 @@ watch(page, async () => {
           }"
         />
         <UPageGrid
-          class="flex flex-col gap-15"
+          class="flex flex-col gap-10"
           data-reveal
         >
+          <div
+            class="flex flex-wrap gap-2"
+            data-reveal
+          >
+            <UButton
+              v-for="item in projects.projectFilter"
+              :key="item.value"
+              :label="item.label"
+              size="md"
+              class="rounded-full"
+              :color="projectCategory === item.value ? 'primary' : 'secondary'"
+              :variant="projectCategory === item.value ? 'subtle' : 'outline'"
+              :aria-pressed="projectCategory === item.value"
+              @click="projectCategory = item.value"
+            >
+              <template #trailing>
+                <UBadge
+                  :label="projectCategoryCount(item.value)"
+                  :color="projectCategory === item.value ? 'primary' : 'secondary'"
+                  variant="soft"
+                  size="sm"
+                  class="rounded-full"
+                />
+              </template>
+            </UButton>
+          </div>
           <div
             v-for="(item, index) in paginatedProjects"
             :key="item.title"
@@ -99,7 +138,9 @@ watch(page, async () => {
                           lg:opacity-0 lg:-translate-x-4
                           lg:group-hover:opacity-100 lg:group-hover:translate-x-0
                           lg:group-focus-visible:opacity-100 lg:group-focus-visible:translate-x-0"
-                    :ui="{ trailingIcon: 'size-5 max-lg:hidden transition-transform duration-200 lg:group-hover:translate-x-1' }"
+                    :ui="{
+                      trailingIcon: 'size-4 transition-transform duration-300 lg:group-hover:translate-x-1'
+                    }"
                   />
                 </div>
               </template>
@@ -114,7 +155,7 @@ watch(page, async () => {
           <UPagination
             v-model:page="page"
             :items-per-page="itemsPerPage"
-            :total="projects.items.length"
+            :total="filteredProjects.length"
             :show-controls="false"
             show-edges
             active-variant="subtle"

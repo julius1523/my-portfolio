@@ -26,35 +26,42 @@ useScrollReveal(root)
 
         <div class="grid gap-8 lg:grid-cols-2 lg:gap-16">
           <div
-            class="flex flex-col items-start gap-3"
+            class="flex flex-wrap gap-x-6 gap-y-2 lg:flex-col lg:gap-x-0 lg:gap-y-3"
             data-reveal
           >
             <UButton
-              :label="contact.email.email"
+              :label="contact.email.label"
               :icon="contact.email.icon"
               :to="`mailto:${contact.email.email}`"
               aria-label="Send me an email"
               color="neutral"
               variant="link"
               size="xl"
-              class="hover:text-primary px-0"
+              trailing-icon="i-lucide-arrow-up-right"
+              class="group w-full hover:text-primary px-0"
+              :ui="{
+                label: 'flex-1 text-left',
+                trailingIcon: 'transition-all duration-300 lg:opacity-0 lg:-translate-x-1 lg:group-hover:opacity-100 lg:group-hover:translate-x-0 lg:group-focus-visible:opacity-100 lg:group-focus-visible:translate-x-0'
+              }"
             />
-
-            <div class="flex flex-wrap gap-x-6 gap-y-2 lg:flex-col lg:gap-x-0 lg:gap-y-3">
-              <UButton
-                v-for="social in contact.socials"
-                :key="social.label"
-                :label="social.label"
-                :icon="social.icon"
-                :to="social.link"
-                :aria-label="social.label"
-                target="_blank"
-                color="neutral"
-                variant="link"
-                size="xl"
-                class="hover:text-primary px-0"
-              />
-            </div>
+            <UButton
+              v-for="social in contact.socials"
+              :key="social.label"
+              :label="social.label"
+              :icon="social.icon"
+              :to="social.link"
+              :aria-label="social.label"
+              target="_blank"
+              color="neutral"
+              variant="link"
+              size="xl"
+              trailing-icon="i-lucide-arrow-up-right"
+              class="group w-full hover:text-primary px-0"
+              :ui="{
+                label: 'flex-1 text-left',
+                trailingIcon: 'transition-all duration-300 lg:opacity-0 lg:-translate-x-1 lg:group-hover:opacity-100 lg:group-hover:translate-x-0 lg:group-focus-visible:opacity-100 lg:group-focus-visible:translate-x-0'
+              }"
+            />
           </div>
 
           <UCard

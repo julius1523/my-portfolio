@@ -4,10 +4,8 @@ import { portfolio } from '~/data/portfolio'
 const { about } = portfolio
 const root = ref<HTMLElement>()
 const { reveal } = useScrollReveal(root)
-const techCategory = ref('core')
-const filteredTechStacks = computed(() =>
-  about.techStacks.filter(item => item.category === techCategory.value)
-)
+const techCategory = ref('Core')
+const filteredTechStacks = computed(() => about.techStacks.filter(item => item.category === techCategory.value))
 
 useScrollReveal(root)
 watch(techCategory, () => nextTick(reveal))
@@ -61,7 +59,7 @@ watch(techCategory, () => nextTick(reveal))
               <div class="space-y-5">
                 <div class="flex flex-wrap gap-2">
                   <UButton
-                    v-for="item in about.techTabs"
+                    v-for="item in about.techFilter"
                     :key="item.value"
                     :label="item.label"
                     size="md"
@@ -120,10 +118,9 @@ watch(techCategory, () => nextTick(reveal))
                   :description="item.description"
                   :ui="{
                     root: 'rounded-3xl',
-                    title: 'font-normal',
-                    header: 'mb-1'
+                    title: 'font-normal'
                   }"
-                  variant="naked"
+                  variant="outline"
                   data-reveal
                 >
                   <template #header>
