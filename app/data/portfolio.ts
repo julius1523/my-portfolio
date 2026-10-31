@@ -83,7 +83,7 @@ export const portfolio = {
       { label: 'Core', value: 'Core' },
       { label: 'Libraries', value: 'Libraries' },
       { label: 'Databases', value: 'Databases' },
-      { label: 'Libraries & Tools', value: 'Tools' },
+      { label: 'Tools', value: 'Tools' },
       { label: 'Cloud', value: 'Cloud' },
       { label: 'Learning', value: 'Learning' }
     ],
