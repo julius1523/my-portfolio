@@ -107,12 +107,13 @@ export const portfolio = {
       { category: 'Databases', name: 'PostgreSQL', icon: 'i-logos-postgresql' },
 
       { category: 'Tools', name: 'VS Code', icon: 'i-thesvg-color:visual-studio-code' },
+      { category: 'Tools', name: 'ChatGPT', icon: 'i-thesvg-color:openai-chatgpt' },
+      { category: 'Tools', name: 'Claude', icon: 'i-logos-claude-icon' },
       { category: 'Tools', name: 'GitHub', icon: 'i-simple-icons-github' },
       { category: 'Tools', name: 'Node.js', icon: 'i-logos-nodejs-icon-alt' },
       { category: 'Tools', name: 'Vite', icon: 'i-logos-vitejs' },
+      { category: 'Tools', name: 'NaviCat', icon: 'i-catppuccin-database' },
       { category: 'Tools', name: 'cPanel', icon: 'i-logos-cpanel' },
-      { category: 'Tools', name: 'ChatGPT', icon: 'i-thesvg-color:openai-chatgpt' },
-      { category: 'Tools', name: 'Claude', icon: 'i-logos-claude-icon' },
 
       { category: 'Cloud', name: 'Render', icon: 'i-thesvg-color:render' },
       { category: 'Cloud', name: 'Vercel', icon: 'i-logos-vercel-icon' },
