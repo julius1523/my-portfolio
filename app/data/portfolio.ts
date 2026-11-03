@@ -39,7 +39,7 @@ export const portfolio = {
         external: true,
         color: 'primary',
         variant: 'outline',
-        class: 'w-full sm:w-44 justify-center rounded-full py-3 border-1'
+        class: 'w-full sm:w-44 justify-center rounded-full py-3'
       }
     ] satisfies ButtonProps[]
   },

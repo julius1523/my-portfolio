@@ -4,10 +4,18 @@ import { portfolio } from '~/data/portfolio'
 const { about } = portfolio
 const root = ref<HTMLElement>()
 const { reveal } = useScrollReveal(root)
+const filterRef = ref<HTMLElement>()
+const { fadeStyle: filterFade, scrollToCenter } = useScrollFade(filterRef)
 const techCategory = ref('Core')
 const filteredTechStacks = computed(() => about.techStacks.filter(item => item.category === techCategory.value))
 
+function selectTechCategory(value: string, event: MouseEvent) {
+  techCategory.value = value
+  scrollToCenter(event.currentTarget as HTMLElement)
+}
+
 useScrollReveal(root)
+
 watch(techCategory, () => nextTick(reveal))
 </script>
 
@@ -57,17 +65,21 @@ watch(techCategory, () => nextTick(reveal))
           >
             <template #description>
               <div class="space-y-5">
-                <div class="flex flex-wrap gap-2">
+                <div
+                  ref="filterRef"
+                  class="flex gap-2 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
+                  :style="filterFade"
+                >
                   <UButton
                     v-for="item in about.techFilter"
                     :key="item.value"
                     :label="item.label"
-                    size="md"
-                    class="rounded-full"
+                    size="lg"
+                    class="shrink-0 rounded-full"
                     :color="techCategory === item.value ? 'primary' : 'secondary'"
                     :variant="techCategory === item.value ? 'subtle' : 'outline'"
                     :aria-pressed="techCategory === item.value"
-                    @click="techCategory = item.value"
+                    @click="selectTechCategory(item.value, $event)"
                   />
                 </div>
                 <UPageGrid class="w-full grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-4">
@@ -158,7 +170,7 @@ watch(techCategory, () => nextTick(reveal))
                         container: 'grid items-center justify-center text-center p-4 sm:p-4',
                         wrapper: 'items-center min-w-0 w-full',
                         leading: 'mb-5',
-                        leadingIcon: 'size-8 text-primary',
+                        leadingIcon: 'size-10 text-primary',
                         title: 'text-sm sm:text-base leading-tight text-center whitespace-pre'
                       }"
                       variant="soft"

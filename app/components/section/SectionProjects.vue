@@ -4,6 +4,8 @@ import { portfolio } from '~/data/portfolio'
 const { projects } = portfolio
 const root = ref<HTMLElement>()
 const { reveal } = useScrollReveal(root)
+const filterRef = ref<HTMLElement>()
+const { fadeStyle: filterFade, scrollToCenter } = useScrollFade(filterRef)
 const reduce = useReducedMotion()
 const projectCategory = ref('All Projects')
 const filteredProjects = computed(() => {
@@ -17,13 +19,18 @@ const paginatedProjects = computed(() => {
   return filteredProjects.value.slice(start, start + itemsPerPage)
 })
 
+function selectProjectCategory(value: string, event: MouseEvent) {
+  projectCategory.value = value
+  scrollToCenter(event.currentTarget as HTMLElement)
+}
 function projectCategoryCount(category: string) {
   if (category === 'All Projects') return projects.items.length
   return projects.items.filter(item => item.category === category).length
 }
 
-watch(projectCategory, () => {
+watch(projectCategory, async () => {
   page.value = 1
+  await nextTick(reveal)
 })
 watch(page, async () => {
   await nextTick(reveal)
@@ -54,19 +61,21 @@ watch(page, async () => {
           data-reveal
         >
           <div
-            class="flex flex-wrap gap-2"
+            ref="filterRef"
+            class="flex gap-2 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
+            :style="filterFade"
             data-reveal
           >
             <UButton
               v-for="item in projects.projectFilter"
               :key="item.value"
               :label="item.label"
-              size="md"
+              size="lg"
               class="rounded-full"
               :color="projectCategory === item.value ? 'primary' : 'secondary'"
               :variant="projectCategory === item.value ? 'subtle' : 'outline'"
               :aria-pressed="projectCategory === item.value"
-              @click="projectCategory = item.value"
+              @click="selectProjectCategory(item.value, $event)"
             >
               <template #trailing>
                 <UBadge
@@ -74,7 +83,7 @@ watch(page, async () => {
                   :color="projectCategory === item.value ? 'primary' : 'secondary'"
                   variant="soft"
                   size="sm"
-                  class="rounded-full"
+                  class="rounded-full size-5 p-0 justify-center"
                 />
               </template>
             </UButton>
@@ -94,7 +103,6 @@ watch(page, async () => {
               :reverse="$display.lg ? index % 2 === 1 : true"
               :ui="{
                 root: 'group rounded-3xl h-full hover:bg-transparent focus-visible:outline-primary',
-                header: 'mb-2',
                 title: 'text-xl sm:text-2xl text-primary'
               }"
             >
@@ -149,6 +157,7 @@ watch(page, async () => {
         </UPageGrid>
 
         <div
+          v-if="filteredProjects.length > itemsPerPage"
           class="flex justify-center"
           data-reveal
         >
