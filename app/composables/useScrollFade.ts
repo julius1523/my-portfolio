@@ -10,7 +10,7 @@ export function useScrollFade(
   target: Ref<HTMLElement | null | undefined>,
   options: UseScrollFadeOptions = {}
 ) {
-  const { orientation = 'horizontal', size = 30, threshold = 1 } = options
+  const { orientation = 'horizontal', size = 40, threshold = 1 } = options
 
   const atStart = ref(true)
   const atEnd = ref(true)

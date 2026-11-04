@@ -67,7 +67,7 @@ watch(techCategory, () => nextTick(reveal))
               <div class="space-y-5">
                 <div
                   ref="filterRef"
-                  class="flex gap-2 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
+                  class="scroll-bleed flex gap-2 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
                   :style="filterFade"
                 >
                   <UButton
